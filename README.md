@@ -14,7 +14,7 @@
 
 ## 📖 Overview
 
-This repository documents the complete design, deployment, and operation of a **self-hosted Nextcloud instance**, running on **Docker Desktop (Windows 10)**, exposed securely to the internet through a **Cloudflare Tunnel**, and managed entirely through **Nextcloud All-in-One (AIO)**.
+This repository documents the complete design, deployment, and operation of a **self-hosted Nextcloud instance**, running on **Docker Desktop (Windows 11)**, exposed securely to the internet through a **Cloudflare Tunnel**, and managed entirely through **Nextcloud All-in-One (AIO)**.
 
 It was built to solve a real, personal problem — needing reliable, private, cross-device file storage — while working around a real, common infrastructure obstacle: an ISP-assigned **CGNAT (Carrier-Grade NAT)** connection that makes traditional port forwarding impossible.
 
@@ -81,7 +81,7 @@ flowchart LR
     APACHE --> EXT
 ```
 
-> 📌 **Key architectural decision:** the tunnel connection is initiated **outbound** from inside the home network to Cloudflare. No inbound port is ever opened on the router, which is what makes this design work even under CGNAT. See [`04-CGNAT-Problem.md`](docs/04-CGNAT-Problem.md) and [`05-Cloudflare-Tunnel.md`](docs/05-Cloudflare-Tunnel.md) for the full reasoning.
+> 📌 **Key architectural decision:** the tunnel connection is initiated **outbound** from inside the home network to Cloudflare. No inbound port is ever opened on the router, which is what makes this design work even under CGNAT. See the [Cloudflare Tunnel guide](docs/05-Cloudflare-Tunnel.md) for the full reasoning.
 
 ---
 
@@ -95,56 +95,22 @@ flowchart LR
 | **Cloudflare Tunnel** | Secure remote access | Solves CGNAT without VPN, without exposing ports, free tier available |
 | **Cloudflare DNS** | Domain resolution | Free, integrates natively with Tunnel, supports proxied records |
 | **Docker Volumes / Bind Mounts** | Persistent storage | Survives container recreation; data lives independently of the container lifecycle |
-| **PowerShell** | Host administration & automation | Native to Windows; used for backups, updates, service management |
+| **PowerShell** | Host administration | Runs Docker and Compose commands on Windows |
 | **Git & GitHub** | Documentation & version control | Portfolio visibility, change history, collaboration |
 
 ---
 
 ## 📂 Repository Structure
 
-```text
-nextcloud-homelab/
-│
-├── README.md                     # You are here
-├── LICENSE                       # MIT License
-├── .gitignore                    # Excludes secrets, backups, local artifacts
-│
-├── docs/
-│   ├── 01-Introduction.md            # Motivation, problem statement, project scope
-│   ├── 02-Requirements.md            # Hardware, software, network prerequisites
-│   ├── 03-Docker-Installation.md     # Installing & configuring Docker Desktop
-│   ├── 04-CGNAT-Problem.md           # Why port forwarding wasn't an option
-│   ├── 05-Cloudflare-Tunnel.md       # Secure remote access without open ports
-│   ├── 06-Domain-and-DNS.md          # Domain registration & DNS configuration
-│   ├── 07-Nextcloud-AIO.md           # Deploying Nextcloud All-in-One
-│   ├── 08-Storage.md                 # Persistent storage & external storage design
-│   ├── 09-Users-and-Sharing.md       # Multi-user setup, groups, permissions, sharing
-│   ├── 10-External-Storage.md        # Mounting additional drives/network shares
-│   ├── 11-Troubleshooting.md         # Real issues encountered and their fixes
-│   ├── 12-Lessons-Learned.md         # Retrospective & what I'd do differently
-│   └── Commands.md                   # Full command reference (Docker + PowerShell)
-│
-├── images/                       # Screenshots referenced by the docs
-├── diagrams/                     # Exported architecture/network diagrams
-└── videos/                       # Screen recordings / demo walkthroughs
-```
+- [docker/compose.yml](docker/compose.yml) defines the AIO master container.
+- [docs/](docs/) covers Docker Desktop, the tunnel, storage, users and recovery.
+- [docs/Images/](docs/Images/) and [docs/Videos/](docs/Videos/) contain the project diagrams and walkthrough.
 
 ---
 
 ## 🚀 Quick Start
 
-> ⚠️ **Note:** This repository is documentation-first. It captures a real deployment rather than shipping a one-click installer, because the value of this project is in the *decision-making*, not just the end state. Follow the docs in numeric order for the full context.
-
-```powershell
-# 1. Clone this repository
-git clone https://github.com/<your-username>/nextcloud-homelab.git
-cd nextcloud-homelab
-
-# 2. Read the docs in order, starting with the introduction
-code docs/01-Introduction.md
-```
-
-For the actual deployment steps, start at [`docs/03-Docker-Installation.md`](docs/03-Docker-Installation.md).
+Clone this repository on Windows 11 with Docker Desktop in Linux container mode. Follow the [Docker setup](docs/04-Docker-Setup.md) to start the master container, the [tunnel guide](docs/05-Cloudflare-Tunnel.md) to connect Apache to Cloudflare, and the [AIO configuration guide](docs/07-Nextcloud-Configuration.md) to finish installation.
 
 ---
 
@@ -157,38 +123,36 @@ For the actual deployment steps, start at [`docs/03-Docker-Installation.md`](doc
 - 🔗 Public and password-protected share links with expiry dates
 - 💾 Persistent storage decoupled from container lifecycle
 - 📦 External storage mounts for archival data
-- 🔁 Backup and update automation via PowerShell scripts
+- 🔁 Backup, restore and updates through the Nextcloud AIO interface
 - 🩺 Documented troubleshooting for every major failure encountered
 
 ---
 
 ## 📚 Documentation Index
 
-| # | Document | Description |
-|---|---|---|
-| 01 | [Introduction](docs/01-Introduction.md) | Problem statement, goals, and scope |
-| 02 | [Requirements](docs/02-Requirements.md) | Hardware, software, and network prerequisites |
-| 03 | [Docker Installation](docs/03-Docker-Installation.md) | Installing and configuring Docker Desktop |
-| 04 | [The CGNAT Problem](docs/04-CGNAT-Problem.md) | Why port forwarding wasn't viable |
-| 05 | [Cloudflare Tunnel](docs/05-Cloudflare-Tunnel.md) | Secure outbound-only remote access |
-| 06 | [Domain & DNS](docs/06-Domain-and-DNS.md) | Domain purchase and DNS configuration |
-| 07 | [Nextcloud AIO](docs/07-Nextcloud-AIO.md) | Deploying the Nextcloud All-in-One stack |
-| 08 | [Storage](docs/08-Storage.md) | Persistent storage architecture |
-| 09 | [Users & Sharing](docs/09-Users-and-Sharing.md) | User/group management and sharing controls |
-| 10 | [External Storage](docs/10-External-Storage.md) | Mounting additional drives and network shares |
-| 11 | [Troubleshooting](docs/11-Troubleshooting.md) | Real problems and their resolutions |
-| 12 | [Lessons Learned](docs/12-Lessons-Learned.md) | Retrospective and future improvements |
-| — | [Commands Reference](docs/Commands.md) | Every Docker and PowerShell command used |
+| # | Document |
+| --- | --- |
+| 01 | [Project overview](docs/01-Project-Overview.md) |
+| 02 | [System requirements](docs/02-System-Requirements.md) |
+| 03 | [Installation](docs/03-Installation.md) |
+| 04 | [Docker setup](docs/04-Docker-Setup.md) |
+| 05 | [Cloudflare Tunnel](docs/05-Cloudflare-Tunnel.md) |
+| 06 | [DNS configuration](docs/06-DNS-Configuration.md) |
+| 07 | [Nextcloud configuration](docs/07-Nextcloud-Configuration.md) |
+| 08 | [Storage](docs/08-Storage.md) |
+| 09 | [User management](docs/09-User-Management.md) |
+| 10 | [Security](docs/10-Security.md) |
+| 11 | [Backup and restore](docs/11-Backup-and-Restore.md) |
+| 12 | [Troubleshooting](docs/12-Troubleshooting.md) |
+| 13 | [Lessons learned](docs/13-Lessons-Learned.md) |
+| 14 | [Future roadmap](docs/14-Future-Roadmap.md) |
 
 ---
 
-## 🖼️ Screenshots & Diagrams
+## 🖼️ Diagrams and Demo
 
-Screenshots are stored in [`images/`](images/) and referenced inline throughout the docs.
-Architecture and network diagrams are stored in [`images/`](diagrams/) as both Mermaid source and exported PNG/SVG.
-Demo walkthroughs are stored in [`videos/`](videos/).
-
-> 📸 *Screenshot placeholder — see individual docs for embedded, in-context screenshots (e.g. `![Nextcloud AIO dashboard](../images/aio-dashboard.png)`).*
+- [Architecture and setup diagrams](docs/Images/)
+- [Project walkthrough](docs/Videos/proj.mp4)
 
 ---
 
