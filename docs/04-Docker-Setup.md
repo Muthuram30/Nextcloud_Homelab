@@ -26,19 +26,15 @@ Benefits:
 
 # Nextcloud Master Container
 
-Deployment command:
+From the repository root, create the Docker bridge used by the tunnel connector. Run the network command once.
 
 ```powershell
-docker run -d `
---init `
---sig-proxy=false `
---name nextcloud-aio-mastercontainer `
---restart always `
--p 8080:8080 `
--v nextcloud_aio_mastercontainer:/mnt/docker-aio-config `
--v /run/host-services/docker.proxy.sock:/var/run/docker.sock:ro `
-nextcloud/all-in-one:latest
+docker network create nextcloud-tunnel
+docker compose -f docker/compose.yml config
+docker compose -f docker/compose.yml up -d
 ```
+
+Compose starts the AIO master container. Open `https://localhost:8080` to complete setup after configuring the [Cloudflare Tunnel](05-Cloudflare-Tunnel.md). Review the [environment settings](../docker/environment.md) before the first start. For an existing installation, use its current data path and AIO configuration volume.
 
 ---
 
@@ -119,7 +115,8 @@ DockerNetwork --> Nextcloud
 | APACHE_PORT | Reverse proxy port |
 | APACHE_IP_BINDING | Apache binding |
 | NEXTCLOUD_DATADIR | Data directory |
-| NEXTCLOUD_MOUNT | External storage |
+| APACHE_ADDITIONAL_NETWORK | Shared bridge for Apache and cloudflared |
+| SKIP_DOMAIN_VALIDATION | Initial setup behind Cloudflare Tunnel |
 
 ---
 

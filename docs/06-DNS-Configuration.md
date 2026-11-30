@@ -65,7 +65,7 @@ HTTP
 URL
 
 ```
-http://host.docker.internal:11000
+http://nextcloud-aio-apache:11000
 ```
 
 ---

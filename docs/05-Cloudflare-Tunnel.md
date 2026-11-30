@@ -52,12 +52,15 @@ Docker command used:
 ```powershell
 docker run -d `
 --name cloudflared `
+--network nextcloud-tunnel `
 --restart unless-stopped `
 cloudflare/cloudflared:latest `
 tunnel --no-autoupdate run --token YOUR_TUNNEL_TOKEN
 ```
 
 ---
+
+The Compose setup creates the AIO master container. Create the bridge as described in the [Docker setup](04-Docker-Setup.md), then set the [tunnel service URL](06-DNS-Configuration.md) to the Apache container on that bridge.
 
 # Verify Tunnel
 
