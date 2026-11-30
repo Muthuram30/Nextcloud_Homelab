@@ -1,85 +1,11 @@
-# Environment Variables
+# Compose configuration
 
-## Overview
+| Option | Purpose |
+| --- | --- |
+| `APACHE_PORT` | Apache listens on port `11000` for the tunnel connector. |
+| `APACHE_IP_BINDING` | The Apache port published to Windows is bound to loopback. |
+| `APACHE_ADDITIONAL_NETWORK` | Attaches AIO's Apache container to the existing `nextcloud-tunnel` bridge. |
+| `SKIP_DOMAIN_VALIDATION` | Enables initial setup behind Cloudflare Tunnel. Configure DNS and the tunnel route separately. |
+| `NEXTCLOUD_DATADIR` | Host path for primary Nextcloud data. Set it before first setup and keep the configured path when restarting an existing deployment. |
 
-Environment variables customize the behaviour of the Nextcloud AIO deployment.
-
----
-
-## APACHE_PORT
-
-```text
-11000
-```
-
-Purpose:
-
-The internal Apache container listens on this port.
-
-Cloudflare Tunnel forwards requests to this port.
-
----
-
-## APACHE_IP_BINDING
-
-```text
-0.0.0.0
-```
-
-Purpose:
-
-Allows Apache to listen on all interfaces inside Docker.
-
----
-
-## NEXTCLOUD_DATADIR
-
-```text
-/run/desktop/mnt/host/d/CloudServer/Data
-```
-
-Purpose:
-
-Stores all uploaded user files outside Docker containers.
-
-Benefits
-
-- Persistent storage
-- Easy backup
-- Easier migration
-- Better organization
-
----
-
-## NEXTCLOUD_MOUNT
-
-```text
-/run/desktop/mnt/host/n/NextcloudExternal
-```
-
-Purpose
-
-Allows removable external storage to appear inside Nextcloud.
-
----
-
-## Docker Socket
-
-```text
-/run/host-services/docker.proxy.sock
-```
-
-Purpose
-
-Allows the AIO master container to control Docker containers.
-
----
-
-## Summary
-
-| Variable | Purpose |
-|-----------|---------|
-| APACHE_PORT | Internal web server |
-| APACHE_IP_BINDING | Apache binding |
-| NEXTCLOUD_DATADIR | Persistent storage |
-| NEXTCLOUD_MOUNT | External storage |
+For an internal Windows drive, use Docker Desktop path syntax such as `/run/desktop/mnt/host/d/CloudServer/Data`. AIO uses the Docker socket mounted at `/var/run/docker.sock` to manage its containers.
